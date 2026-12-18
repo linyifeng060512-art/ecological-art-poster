@@ -212,8 +212,10 @@ posterNav.addEventListener('click', event => {
         poster.setAttribute('aria-label', ({ bandage: '交互艺术海报：绷带与自然', frog: '交互艺术海报：纸青蛙与自然', nest: '交互艺术海报：纸鸟巢与自然' })[chapter]);
         poster.classList.remove('flow-changing');
         poster.classList.add('flow-arriving');
-        flowStep = 0;
-        poster.removeAttribute('data-step');
+        // Enter a chapter on its first beat: the clean background. The first
+        // poster click then advances to its title/content sequence.
+        flowStep = 1;
+        poster.dataset.step = '1';
         sceneNumber.current = 0;
         pointer = null;
         filteredWind = { x: 0, y: 0 };
@@ -277,3 +279,4 @@ posterNav.addEventListener('click', event => {
     }, 1200);
   }, 250);
 });
+
